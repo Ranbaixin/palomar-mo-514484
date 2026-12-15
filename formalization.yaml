@@ -1,0 +1,62 @@
+version: "v0.4"
+project:
+  name: "The maximum logarithmic dispersion of divisors"
+  description: >-
+    For real x tending to infinity, the maximum logarithmic divisor dispersion
+    up to x is asymptotic to one quarter of the maximum divisor count up to x
+    times log x times log log x. The two maxima are taken independently.
+  authors: ["Ranbaixin"]
+  responsible_maintainers: ["Ranbaixin"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N37", "11A25"]
+sources:
+  - title: "Maximal logarithmic dispersion of the divisors of an integer"
+    type: "web discussion"
+    relationship: "other"
+    location: "https://mathoverflow.net/q/514484"
+    contributors:
+      - name: "Patrick Nickerson"
+        role: "problem proposer"
+    note: "The question proposes the asymptotic, gives the individual variance formula and supplies a subsequence lower bound."
+  - title: "The maximum logarithmic dispersion of divisors"
+    type: "original proof"
+    relationship: "formalizes"
+    location: "README.md"
+    authors: ["Ranbaixin"]
+    note: "The proof compares arbitrary near-maximizers with the divisor record by replacing sets of prime powers."
+  - title: "Lois de répartition des diviseurs des entiers friables"
+    type: "paper"
+    relationship: "background"
+    location: "https://drappeau.perso.math.cnrs.fr/documents/diviseurs-friable.pdf"
+    authors: ["Sary Drappeau", "Gérald Tenenbaum"]
+    note: "Page 2 gives the pointwise variance formula."
+  - title: "On highly composite and similar numbers"
+    type: "paper"
+    relationship: "background"
+    location: "https://www.renyi.hu/~p_erdos/1944-03.pdf"
+    authors: ["Leonidas Alaoglu", "Paul Erdős"]
+    note: "Section 4 investigates exponents in highly composite numbers."
+status:
+  scope: >-
+    The single theorem proves the proposed full real-threshold asymptotic.
+    It makes no priority claim and does not answer the bibliographical questions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6 family", "OpenAI GPT-6.2 Sol"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4 and Mathlib"
+      prompting_notes: "Mathematical proof development, Lean implementation and debugging, editing and verification."
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (independent mathematical review)"]
+  notes: "A separate agent reviewed the mathematical argument before formalization. This is an internal review."
+fidelity:
+  divergences: >-
+    The two maxima are expressed as real suprema of finite sets, nonempty for x at least one.
+    All divisor sums use positive natural divisors. Logarithms are natural.
